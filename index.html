@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Glühwein-Kasse</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kasse">
+<meta name="theme-color" content="#1d3a2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Glühwein-Kasse</h1>
+    <button id="devBtn" class="dev"><span id="sync" class="dot"></span><span id="devName">Kasse</span></button>
+  </div>
+  <button id="setBtn">Einstellungen</button>
+</header>
+
+<main>
+  <h2>Trinken</h2><div class="grid" id="g-drink"></div>
+  <h2>Essen</h2><div class="grid" id="g-food"></div>
+  <h2>Gutscheine &amp; Pfand</h2><div class="grid" id="g-extra"></div>
+  <p class="hint">Tippen = +1, Minus-Taste = −1. Gutscheine: Getränk kostenlos, Pfand wird trotzdem berechnet.</p>
+
+  <details id="stats"><summary>Tagesübersicht (alle Kassen)</summary><div id="statBody"></div></details>
+</main>
+
+<div class="bar">
+  <div class="sum"><div id="sumInfo">Noch nichts gebucht</div><strong id="total">0,00 €</strong></div>
+  <button id="clr">Leeren</button>
+  <button id="pay">Kassieren</button>
+</div>
+
+<div class="sheet" id="paySheet"><div class="sh">
+  <h3>Kassieren</h3>
+  <div id="payLines"></div>
+  <div class="big"><span id="dueLbl">Zu zahlen</span><strong id="due">0,00 €</strong></div>
+  <div class="big"><span>Gegeben</span><strong id="given">0,00 €</strong></div>
+  <div class="chg" id="chgBox"><span id="chgLbl">Rückgeld</span><strong id="chg">–</strong></div>
+  <div class="cash" id="cash"></div>
+  <div class="acts"><button class="no" id="back">Zurück</button><button class="ok" id="done">Fertig · Nächster</button></div>
+</div></div>
+
+<div class="sheet" id="setSheet"><div class="sh">
+  <h3>Einstellungen</h3>
+  <div class="pf"><label for="devIn">Name dieser Kasse</label><input id="devIn" type="text" maxlength="20" placeholder="z. B. Kasse 1"></div>
+  <div class="pf"><label for="pfAmt">Pfand pro Stück (€)</label><input id="pfAmt" type="number" inputmode="decimal" step="0.5" min="0"></div>
+  <p class="hint">Pfand pro Artikel – gilt für alle Kassen:</p>
+  <div id="tgList"></div>
+  <p class="hint" id="syncInfo"></p>
+  <div class="acts" style="margin-top:14px"><button class="ok" id="setDone">Fertig</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
