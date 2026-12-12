@@ -1,5 +1,3 @@
-import { firebaseConfig } from './firebase-config.js';
-
 const FB = 'https://www.gstatic.com/firebasejs/11.0.2/';
 
 // ---------- Artikel ----------
@@ -230,8 +228,10 @@ setToday(local.sales);
 setSync();
 
 async function initFirebase() {
-  if (!firebaseConfig.projectId) return;
   try {
+    // Dynamisch laden: ein Fehler in der Konfiguration legt die Kasse nicht lahm
+    const { firebaseConfig } = await import('./firebase-config.js');
+    if (!firebaseConfig?.projectId) return;
     const [{ initializeApp }, fs] = await Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-firestore.js')]);
     const app = initializeApp(firebaseConfig);
     const db = fs.initializeFirestore(app, {
